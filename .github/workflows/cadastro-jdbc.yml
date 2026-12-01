@@ -1,0 +1,33 @@
+name: Cadastro de livros com MySQL
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Compilar e exercitar o cadastro
+        working-directory: atividade_sql
+        shell: bash
+        run: |
+          mvn -B compile
+          export BIBLIOTECA_DB_USER=estudante
+          export BIBLIOTECA_DB_PASSWORD="$(openssl rand -hex 20)"
+          docker run -d --name mysql-teste -p 127.0.0.1:3307:3306 \
+            -e MYSQL_RANDOM_ROOT_PASSWORD=yes -e MYSQL_DATABASE=biblioteca \
+            -e MYSQL_USER="$BIBLIOTECA_DB_USER" -e MYSQL_PASSWORD="$BIBLIOTECA_DB_PASSWORD" mysql:8.4
+          export BIBLIOTECA_DB_URL='jdbc:mysql://127.0.0.1:3307/biblioteca?allowPublicKeyRetrieval=true&useSSL=false'
+          sql() { docker exec -i -e MYSQL_PWD="$BIBLIOTECA_DB_PASSWORD" mysql-teste mysql -h 127.0.0.1 -u "$BIBLIOTECA_DB_USER" biblioteca "$@"; }
+          for tentativa in {1..60}; do
+            if sql -e 'SELECT 1' >/dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          sed '/^CREATE DATABASE biblioteca;/d' Biblioteca.sql | sql
+          mvn -B exec:java
+          test "$(sql -N -e 'SELECT COUNT(*) FROM livro')" = 2
