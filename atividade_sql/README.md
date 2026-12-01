@@ -26,20 +26,11 @@ export BIBLIOTECA_DB_USER BIBLIOTECA_DB_PASSWORD
 
 ## Compilar e executar
 
-Use um JDK e abra um terminal na pasta `atividade_sql`. O driver MySQL Connector/J 9.6.0 está incluído nessa pasta.
+Com JDK 17 e Maven, entre em `atividade_sql` e execute os comandos abaixo no mesmo terminal em que configurou o ambiente. O Maven resolve o MySQL Connector/J a partir do [pom.xml](pom.xml).
 
-No Windows:
-
-```bat
-javac -cp ".;mysql-connector-j-9.6.0.jar" *.java
-java -cp ".;mysql-connector-j-9.6.0.jar" Main
-```
-
-No Linux ou macOS:
-
-```bash
-javac -cp ".:mysql-connector-j-9.6.0.jar" *.java
-java -cp ".:mysql-connector-j-9.6.0.jar" Main
+```text
+mvn compile
+mvn exec:java
 ```
 
 A saída começa com `=== LISTA DE LIVROS ===` após a inserção e a consulta concluírem.
