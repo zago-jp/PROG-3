@@ -5,7 +5,24 @@ O [programa de console](Main.java) insere *Dom Casmurro* e *O Hobbit* e lista to
 ## Preparar o banco
 
 1. Com o MySQL em execução, abra [Biblioteca.sql](Biblioteca.sql) em um cliente SQL e execute o script uma vez para criar a base `biblioteca` e a tabela `livro`.
-2. Na sua cópia local de [Conexao.java](Conexao.java), confira os parâmetros de acesso. A URL do exemplo aponta para `localhost:3306/biblioteca`. Use as credenciais do seu banco de desenvolvimento apenas na cópia local.
+2. Configure o usuário e a senha no terminal que executará a aplicação. A URL padrão é `jdbc:mysql://localhost:3306/biblioteca`. Para usar outro servidor, defina também `BIBLIOTECA_DB_URL`.
+
+No PowerShell, leia as credenciais na janela de autenticação:
+
+```powershell
+$credencial = Get-Credential -Message 'Conta do MySQL local'
+$env:BIBLIOTECA_DB_USER = $credencial.UserName
+$env:BIBLIOTECA_DB_PASSWORD = $credencial.GetNetworkCredential().Password
+```
+
+No Bash de Linux ou macOS:
+
+```bash
+read -r -p 'Usuário do MySQL: ' BIBLIOTECA_DB_USER
+read -r -s -p 'Senha do MySQL: ' BIBLIOTECA_DB_PASSWORD
+echo
+export BIBLIOTECA_DB_USER BIBLIOTECA_DB_PASSWORD
+```
 
 ## Compilar e executar
 

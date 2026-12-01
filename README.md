@@ -21,6 +21,4 @@ make test2
 
 `test1` executa o cenário de uma classe de personagem, e `test2` executa o combate contra o Rei Demônio. Ambos compilam o projeto antes de rodar.
 
-## Histórico de commits
-
-As mensagens seguem prefixos como `feat`, `fix`, `refactor`, `docs` e `chore`.
+No cadastro JDBC, a execução insere dois livros e exibe a lista da tabela. Os comandos de configuração e compilação estão no [guia do cadastro](atividade_sql/README.md).
