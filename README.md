@@ -1,31 +1,26 @@
-# 🧠 Exercícios e Projetos - Programação 3
+# Programação III
 
-Repositório criado para armazenar exercícios e pequenos projetos desenvolvidos durante o curso de **Programação 3**
+Exercícios e projetos em Java desenvolvidos na disciplina de Programação III.
 
----
+| Projeto | Conteúdo |
+| --- | --- |
+| [Simulação de combate](src/) | Classes de personagens, inimigos e cenários de combate em Java |
+| [Cadastro de livros](atividade_sql/) | Aplicação de console com Java, JDBC e MySQL. Veja o [guia de execução](atividade_sql/README.md) |
+| [Aula 1](aula_01/) e [Aula 2](aula_2/) | Exercícios introdutórios |
+| [Aula 3](aula_3/), [Aula 4](aula_4/), [Aula 5](aula_5/), [Aula 6](aula_6/) e [Aula 7](aula_7/) | Exercícios organizados por aula |
 
-## 📁 Estrutura do Repositório
+## Executar a simulação de combate
 
-- `aula_01/` → Exercícios introdutórios
-- `aula_02/` → Estruturas de repetição
-- `projetos/nome_projeto/` → Projetos propostos (orh=ganizados em '/src')
+No Windows, instale o JDK e o GNU Make. Use o Prompt de Comando para executar o [Makefile](src/Makefile) a partir da raiz do repositório.
 
----
+```bat
+cd src
+make test1
+make test2
+```
 
-## 💡 Padrão de Commits
+`test1` executa o cenário de uma classe de personagem, e `test2` executa o combate contra o Rei Demônio. Ambos compilam o projeto antes de rodar.
 
-Os commits seguem um formato organizado para facilitar a leitura e o histórico:
+## Histórico de commits
 
-| Tipo   | Descrição |
-|--------|-----------|
-| `feat` | Nova funcionalidade |
-| `fix`  | Correção de erro |
-| `refactor` | Melhoria de código sem mudar comportamento |
-| `docs`  | Mudança em documentação |
-| `chore` | Tarefas gerais (limpeza, renomeação etc.) |
-
-### Exemplos:
-```bash
-feat: adiciona exercício 1 da aula 2
-fix: corrige erro de saída no exercício 3
-docs: adiciona README da aula 1
+As mensagens seguem prefixos como `feat`, `fix`, `refactor`, `docs` e `chore`.
