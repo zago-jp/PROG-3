@@ -6,7 +6,7 @@ Esta pasta contém três programas em Java desenvolvidos para praticar o uso de 
 
 ## 📁 Arquivos e Descrições
 
-### 🧱 `NomeAlunos.java`
+### 🧱 `AlunosNome.java`
 **O que faz:**  
 Cria uma lista de alunos utilizando `ArrayList` e exibe os nomes antes e depois de remover um item.
 
